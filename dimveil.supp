@@ -1,0 +1,48 @@
+# Valgrind suppression file for DimVeil
+
+# ONNX Runtime: internal allocations that persist until exit
+{
+   onnxruntime_pthread_once
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:calloc
+   ...
+   fun:__pthread_once_slow
+   ...
+   obj:*/libonnxruntime.so*
+}
+{
+   onnxruntime_threadpool
+   Memcheck:Leak
+   match-leak-kinds: possible
+   fun:malloc
+   ...
+   obj:*/libonnxruntime.so*
+   ...
+   fun:start_thread
+}
+{
+   onnxruntime_reachable
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libonnxruntime.so*
+}
+
+# SDL2: global state retained until exit
+{
+   sdl2_reachable
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:*/libSDL2*.so*
+}
+
+# libdbus: known TLS cleanup bug
+{
+   dbus_tls
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,reachable
+   ...
+   obj:*/libdbus-1.so*
+}

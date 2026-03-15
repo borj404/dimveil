@@ -1,0 +1,36 @@
+Language: Cpp
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 8
+IndentCaseLabels: true
+ColumnLimit: 120
+SeparateDefinitionBlocks: Always
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortEnumsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: true
+AlignConsecutiveMacros: Consecutive
+AlignEscapedNewlines: Left
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 1
+SpaceInEmptyBlock: false
+PointerAlignment: Right
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeIsMainRegex: '$^'
+IncludeCategories:
+  - Regex: '^<sys/'
+    Priority: 1
+    SortPriority: 2
+  - Regex: '^<linux/'
+    Priority: 1
+    SortPriority: 3
+  - Regex: '^<'
+    Priority: 1
+    SortPriority: 1
+  - Regex: '^"'
+    Priority: 2
+    SortPriority: 4
+InsertNewlineAtEOF: true
